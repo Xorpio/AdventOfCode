@@ -1,0 +1,17 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build-tailwind",
+            "type": "shell",
+            "command": "npm ci && npx tailwindcss -i ./wwwroot/css/input.css -o ./wwwroot/css/app.css",
+            "options": {
+                "cwd": "${workspaceFolder}/src/AdventOfCode.Web"
+            },
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            }
+        }
+    ]
+}

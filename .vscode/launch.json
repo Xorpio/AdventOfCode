@@ -1,0 +1,34 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch Website",
+            "type": "blazorwasm",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/src/AdventOfCode.Web",
+            "preLaunchTask": "build-tailwind"
+        },
+        {
+            "name": "Launch Console",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/src/AdventOfCode.Console/AdventOfCode.Console.csproj",
+            "args": ["${input:year}", "${input:day}"],
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "year",
+            "type": "promptString",
+            "description": "Puzzle year",
+            "default": "2015"
+        },
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Puzzle day",
+            "default": "1"
+        }
+    ]
+}
