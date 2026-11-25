@@ -2,10 +2,19 @@
   "name": "AdventOfCode",
   "build": { "dockerfile": "Dockerfile" },
   "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "installOhMyZsh": true,
+      "username": "vscode",
+      "userUid": "1000",
+      "userGid": "1000"
+    },
     "ghcr.io/devcontainers/features/node:1": {
       "version": "20"
     }
   },
+  "remoteUser": "vscode",
   "postCreateCommand": "dotnet restore && dotnet new install ./templates/aoc-day --force",
   "customizations": {
     "vscode": {
