@@ -2,6 +2,17 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "build-console",
+            "type": "process",
+            "command": "dotnet",
+            "args": ["build", "${workspaceFolder}/src/AdventOfCode.Console/AdventOfCode.Console.csproj"],
+            "problemMatcher": "$msCompile",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            }
+        },
+        {
             "label": "build-tailwind",
             "type": "shell",
             "command": "npm ci && npx tailwindcss -i ./wwwroot/css/input.css -o ./wwwroot/css/app.css",

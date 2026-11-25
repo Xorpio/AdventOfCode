@@ -10,11 +10,13 @@
         },
         {
             "name": "Launch Console",
-            "type": "dotnet",
+            "type": "coreclr",
             "request": "launch",
-            "projectPath": "${workspaceFolder}/src/AdventOfCode.Console/AdventOfCode.Console.csproj",
+            "preLaunchTask": "build-console",
+            "program": "${workspaceFolder}/src/AdventOfCode.Console/bin/Debug/net11.0/aoc",
             "args": ["${input:year}", "${input:day}"],
-            "cwd": "${workspaceFolder}"
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
         }
     ],
     "inputs": [
