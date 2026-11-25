@@ -5,7 +5,7 @@ RUN npm ci
 COPY src/AdventOfCode.Web/ ./
 RUN npx tailwindcss -i ./wwwroot/css/input.css -o ./wwwroot/css/app.css --minify
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS dotnet-build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS dotnet-build
 WORKDIR /src
 COPY . .
 COPY --from=node-build /web/wwwroot/css/app.css /src/src/AdventOfCode.Web/wwwroot/css/app.css
