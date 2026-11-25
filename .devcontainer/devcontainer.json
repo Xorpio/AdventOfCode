@@ -6,6 +6,7 @@
       "version": "20"
     }
   },
+  "runArgs": ["--userns=keep-id"],
   "postCreateCommand": "dotnet restore && dotnet new install ./templates/aoc-day --force",
   "customizations": {
     "vscode": {
