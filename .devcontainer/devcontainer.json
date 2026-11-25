@@ -1,6 +1,6 @@
 {
   "name": "AdventOfCode",
-  "image": "mcr.microsoft.com/devcontainers/dotnet:1-10",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:1-10.0",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
       "version": "20"
