@@ -1,0 +1,40 @@
+@inject IJSRuntime JS
+
+@if (_source is not null)
+{
+    <pre class="terminal-output text-xs overflow-auto mt-2"><code class="language-csharp">@_source</code></pre>
+}
+else
+{
+    <p class="text-aoc-dim text-xs">Source not available.</p>
+}
+
+@code {
+    [Parameter] public int Year { get; set; }
+    [Parameter] public int Day  { get; set; }
+
+    private string? _source;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _source = null;
+        try
+        {
+            var asm = typeof(ISolution).Assembly;
+            string key = $"source/Y{Year}/Day{Day:D2}/Day{Day:D2}.cs";
+            using var stream = asm.GetManifestResourceStream(key);
+            if (stream is not null)
+            {
+                using var reader = new System.IO.StreamReader(stream);
+                _source = await reader.ReadToEndAsync();
+            }
+        }
+        catch { }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_source is not null)
+            await JS.InvokeVoidAsync("highlightCode");
+    }
+}

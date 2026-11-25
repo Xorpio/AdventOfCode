@@ -1,0 +1,236 @@
+@page "/year/{Year:int}/day/{Day:int}"
+@inject LocalStorageService Storage
+@inject IConfiguration Config
+
+<div class="mb-4">
+    <a href="/year/@Year">&#x2190; @Year</a>
+</div>
+
+<h1 class="mb-2">Day @Day, @Year</h1>
+<p class="text-aoc-dim text-sm mb-6">
+    <a href="@GitHubUrl" target="_blank" rel="noopener">View source on GitHub &#x2197;</a>
+</p>
+
+@if (_solution is null)
+{
+    <p class="text-aoc-dim">No solution found for this day.</p>
+}
+else
+{
+    <!-- Input selection -->
+    <div class="mb-6">
+        <div class="flex gap-3 mb-3">
+            <button class="btn @(_useTest ? "border-aoc-gold text-aoc-gold" : "")"
+                    @onclick="UseTestInput">Test input</button>
+            <button class="btn @(!_useTest ? "border-aoc-gold text-aoc-gold" : "")"
+                    @onclick="UseFileInput">Upload input</button>
+        </div>
+
+        @if (!_useTest)
+        {
+            <InputFile OnChange="OnFileSelected" class="text-aoc-dim text-sm" />
+        }
+
+        @if (!string.IsNullOrEmpty(_inputPreview))
+        {
+            <p class="text-aoc-dim text-xs mt-1">Input loaded (@_inputLength chars)</p>
+        }
+    </div>
+
+    <!-- Part 1 -->
+    <div class="mb-6">
+        <div class="flex items-center gap-3 mb-3">
+            <h2 class="mb-0">Part 1</h2>
+            <button class="btn-primary" @onclick="RunPart1" disabled="@_running">
+                @(_running && _runningPart == 1 ? "Running..." : "Run")
+            </button>
+        </div>
+        @if (_result1 is not null)
+        {
+            <div class="card mb-2">
+                <span class="text-aoc-dim text-xs">Answer: </span>
+                <span class="text-aoc-gold font-bold">@_result1.Answer</span>
+            </div>
+            @if (_result1.Visual is not null)
+            {
+                <pre class="terminal-output text-xs">@_result1.Visual</pre>
+            }
+            @if (_trace1.Count > 0)
+            {
+                <details class="mt-2">
+                    <summary class="text-aoc-dim text-xs cursor-pointer hover:text-aoc-text">
+                        Trace (@_trace1.Count lines)
+                    </summary>
+                    <div class="terminal-output text-xs mt-1">
+                        @foreach (var line in _trace1)
+                        {
+                            <div>@line</div>
+                        }
+                    </div>
+                </details>
+            }
+        }
+    </div>
+
+    <!-- Part 2 -->
+    <div class="mb-6">
+        <div class="flex items-center gap-3 mb-3">
+            <h2 class="mb-0">Part 2</h2>
+            @if (!_part2Unlocked)
+            {
+                <button class="btn" @onclick="() => _part2Unlocked = true">
+                    &#9888; Spoiler — click to reveal
+                </button>
+            }
+            else
+            {
+                <button class="btn-primary" @onclick="RunPart2" disabled="@_running">
+                    @(_running && _runningPart == 2 ? "Running..." : "Run")
+                </button>
+            }
+        </div>
+        @if (_part2Unlocked && _result2 is not null)
+        {
+            <div class="card mb-2">
+                <span class="text-aoc-dim text-xs">Answer: </span>
+                <span class="text-aoc-gold font-bold">@_result2.Answer</span>
+            </div>
+            @if (_result2.Visual is not null)
+            {
+                <pre class="terminal-output text-xs">@_result2.Visual</pre>
+            }
+            @if (_trace2.Count > 0)
+            {
+                <details class="mt-2">
+                    <summary class="text-aoc-dim text-xs cursor-pointer hover:text-aoc-text">
+                        Trace (@_trace2.Count lines)
+                    </summary>
+                    <div class="terminal-output text-xs mt-1">
+                        @foreach (var line in _trace2)
+                        {
+                            <div>@line</div>
+                        }
+                    </div>
+                </details>
+            }
+        }
+    </div>
+
+    <!-- Source code -->
+    <details class="mt-8">
+        <summary class="text-aoc-dim text-sm cursor-pointer hover:text-aoc-text mb-2">
+            View solution source
+        </summary>
+        <SourceViewer Year="@Year" Day="@Day" />
+    </details>
+}
+
+@code {
+    [Parameter] public int Year  { get; set; }
+    [Parameter] public int Day   { get; set; }
+
+    private ISolution? _solution;
+    private bool  _useTest      = true;
+    private bool  _part2Unlocked = false;
+    private bool  _running      = false;
+    private int   _runningPart  = 0;
+    private string _input       = string.Empty;
+    private string _inputPreview = string.Empty;
+    private int   _inputLength  = 0;
+    private SolveResult? _result1, _result2;
+    private List<string> _trace1 = [], _trace2 = [];
+
+    private string GitHubUrl =>
+        $"{Config["GitHub:RepoUrl"]}/blob/main/src/AdventOfCode.Solutions/Y{Year}/Day{Day:D2}/Day{Day:D2}.cs";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _solution = SolutionRegistry.Get(Year, Day);
+        _result1 = _result2 = null;
+        _trace1 = []; _trace2 = [];
+        _part2Unlocked = false;
+        _useTest = true;
+
+        // Restore cached answers
+        string? ans1 = await Storage.GetAsync($"answer:{Year}:{Day}:1");
+        string? ans2 = await Storage.GetAsync($"answer:{Year}:{Day}:2");
+        if (ans1 is not null) _result1 = new SolveResult(ans1);
+        if (ans2 is not null) _result2 = new SolveResult(ans2);
+
+        // Restore cached input
+        string? cached = await Storage.GetAsync($"input:{Year}:{Day}");
+        if (cached is not null) SetInput(cached);
+
+        await LoadTestInput();
+    }
+
+    private async Task LoadTestInput()
+    {
+        try
+        {
+            var asm = typeof(ISolution).Assembly;
+            string key = $"source/Y{Year}/Day{Day:D2}/test.txt";
+            using var stream = asm.GetManifestResourceStream(key);
+            if (stream is not null)
+            {
+                using var reader = new System.IO.StreamReader(stream);
+                _input = await reader.ReadToEndAsync();
+                _inputPreview = _input;
+                _inputLength = _input.Length;
+            }
+        }
+        catch { /* no test input embedded */ }
+    }
+
+    private void UseTestInput()
+    {
+        _useTest = true;
+        _ = LoadTestInput();
+    }
+
+    private void UseFileInput() => _useTest = false;
+
+    private async Task OnFileSelected(InputFileChangeEventArgs e)
+    {
+        using var stream = e.File.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024);
+        using var reader = new System.IO.StreamReader(stream);
+        _input = await reader.ReadToEndAsync();
+        SetInput(_input);
+        await Storage.SetAsync($"input:{Year}:{Day}", _input);
+    }
+
+    private void SetInput(string input)
+    {
+        _input = input;
+        _inputPreview = input;
+        _inputLength = input.Length;
+    }
+
+    private async Task RunPart1()
+    {
+        if (_solution is null || string.IsNullOrEmpty(_input)) return;
+        _running = true; _runningPart = 1; _trace1 = [];
+        StateHasChanged();
+        await Task.Yield();
+
+        var progress = new Progress<string>(msg => { _trace1.Add(msg); StateHasChanged(); });
+        _result1 = _solution.SolvePart1(_input, progress);
+        await Storage.SetAsync($"answer:{Year}:{Day}:1", _result1.Answer);
+
+        _running = false;
+    }
+
+    private async Task RunPart2()
+    {
+        if (_solution is null || string.IsNullOrEmpty(_input)) return;
+        _running = true; _runningPart = 2; _trace2 = [];
+        StateHasChanged();
+        await Task.Yield();
+
+        var progress = new Progress<string>(msg => { _trace2.Add(msg); StateHasChanged(); });
+        _result2 = _solution.SolvePart2(_input, progress);
+        await Storage.SetAsync($"answer:{Year}:{Day}:2", _result2.Answer);
+
+        _running = false;
+    }
+}

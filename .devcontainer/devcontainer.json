@@ -1,0 +1,28 @@
+{
+  "name": "AdventOfCode",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:1-10",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  "postCreateCommand": "dotnet restore && dotnet new install ./templates/aoc-day --force",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "bradlc.vscode-tailwindcss",
+        "ms-dotnettools.csharp"
+      ],
+      "settings": {
+        "github.copilot.enable": {
+          "*": false
+        },
+        "github.copilot.editor.enableAutoCompletions": false,
+        "editor.inlineSuggest.enabled": false,
+        "editor.fontFamily": "'Fira Code', monospace",
+        "editor.fontLigatures": true
+      }
+    }
+  }
+}
