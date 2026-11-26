@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "AdventOfCode",
+  "classifications": ["AoC", "Puzzle", "Test"],
+  "identity": "AdventOfCode.DayTests",
+  "name": "Advent of Code Day Tests",
+  "shortName": "aoc-test",
+  "sourceName": "DayNN",
+  "preferNameDirectory": false,
+  "sources": [
+    {
+      "source": ".",
+      "target": "tests/AdventOfCode.Tests"
+    }
+  ],
+  "symbols": {
+    "year": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "2024",
+      "description": "Puzzle year (e.g. 2024)",
+      "replaces": "YEARNUM"
+    },
+    "yearDir": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          { "type": "const", "value": "Y" },
+          { "type": "ref",   "value": "year" }
+        ]
+      },
+      "fileRename": "YYEAR",
+      "replaces": "YYEAR"
+    },
+    "dayNumber": {
+      "type": "generated",
+      "generator": "regex",
+      "parameters": {
+        "source": "name",
+        "steps": [
+          { "regex": "^Day0*(\\d+)$", "replacement": "$1" }
+        ]
+      },
+      "replaces": "DAYNUM"
+    }
+  }
+}

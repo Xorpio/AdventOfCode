@@ -6,6 +6,13 @@
   "name": "Advent of Code Day",
   "shortName": "aoc-day",
   "sourceName": "DayNN",
+  "preferNameDirectory": false,
+  "sources": [
+    {
+      "source": ".",
+      "target": "src/AdventOfCode.Solutions"
+    }
+  ],
   "symbols": {
     "year": {
       "type": "parameter",
