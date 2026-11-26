@@ -5,7 +5,7 @@ obj/
 *.user
 publish/
 node_modules/
-wwwroot/css/app.css
+**/wwwroot/css/app.css
 
 # Puzzle inputs — personal data, never commit
 inputs/**/*.txt
