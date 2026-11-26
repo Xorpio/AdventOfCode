@@ -2,7 +2,7 @@ using AdventOfCode.Solutions.Core;
 
 namespace AdventOfCode.Solutions.YYEAR.DayNN;
 
-[Year(YYEAR), Day(DayNumber)]
+[Year(YEARNUM), Day(DAYNUM)]
 public class DayNN : ISolution
 {
     public SolveResult SolvePart1(string input, IProgress<string>? progress = null)

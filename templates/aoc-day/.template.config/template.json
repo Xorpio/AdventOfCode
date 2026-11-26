@@ -12,8 +12,7 @@
       "datatype": "string",
       "defaultValue": "2024",
       "description": "Puzzle year (e.g. 2024)",
-      "fileRename": "YYEAR",
-      "replaces": "YYEAR"
+      "replaces": "YEARNUM"
     },
     "yearDir": {
       "type": "generated",
@@ -27,24 +26,16 @@
       "fileRename": "YYEAR",
       "replaces": "YYEAR"
     },
-    "day": {
-      "type": "parameter",
-      "datatype": "string",
-      "defaultValue": "01",
-      "description": "Puzzle day, zero-padded (e.g. 01, 25)"
+    "dayNumber": {
+      "type": "generated",
+      "generator": "regex",
+      "parameters": {
+        "source": "name",
+        "steps": [
+          { "regex": "^Day0*(\\d+)$", "replacement": "$1" }
+        ]
+      },
+      "replaces": "DAYNUM"
     }
-  },
-  "sources": [
-    {
-      "modifiers": [
-        {
-          "condition": "true",
-          "rename": {
-            "YYEAR/DayNN/DayNN.cs":   "YYEAR/DayNN/DayNN.cs",
-            "YYEAR/DayNN/test.txt":   "YYEAR/DayNN/test.txt"
-          }
-        }
-      ]
-    }
-  ]
+  }
 }
