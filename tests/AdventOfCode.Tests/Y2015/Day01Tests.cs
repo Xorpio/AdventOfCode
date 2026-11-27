@@ -1,3 +1,4 @@
+using AdventOfCode.Solutions.Core;
 using AdventOfCode.Solutions.Y2015.Day01;
 using Xunit;
 
@@ -5,7 +6,7 @@ namespace AdventOfCode.Tests.Y2015;
 
 public class Day01Tests
 {
-    private readonly Day01 _sut = new();
+    private readonly ISolution _sut = new Day01();
 
     [Theory]
     [InlineData("(())", "0")]
