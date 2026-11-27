@@ -6,6 +6,7 @@
       "version": "20"
     }
   },
+  "runArgs": ["--name", "aoc2-dev"],
   "postCreateCommand": "dotnet restore && dotnet new install ./templates/aoc-day --force && dotnet new install ./templates/aoc-test --force",
   "customizations": {
     "vscode": {
