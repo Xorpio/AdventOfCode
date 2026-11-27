@@ -41,14 +41,18 @@ static int Run(string[] args)
     var progress = new Progress<string>(msg =>
         AnsiConsole.MarkupLine($"  [dim]{msg.EscapeMarkup()}[/]"));
 
-    var results = solution.Solve(input, progress).ToArray();
+    var results = solution.Solve(input, progress)
+        .Select((r, i) => r with { Part = r.Part ?? (i + 1) })
+        .OrderBy(r => r.Part)
+        .ToArray();
 
-    for (int part = 0; part < results.Length; part++)
+    for (int i = 0; i < results.Length; i++)
     {
-        if (part > 0) AnsiConsole.WriteLine();
-        AnsiConsole.Write(new Rule($"[yellow]{year} Day {day}[/] — [cyan]Part {part + 1}[/]").LeftJustified());
-        AnsiConsole.MarkupLine($"[bold green]Answer:[/] {results[part].Answer.EscapeMarkup()}");
-        if (results[part].Visual is { } visual)
+        if (i > 0) AnsiConsole.WriteLine();
+        int partNumber = results[i].Part ?? (i + 1);
+        AnsiConsole.Write(new Rule($"[yellow]{year} Day {day}[/] — [cyan]Part {partNumber}[/]").LeftJustified());
+        AnsiConsole.MarkupLine($"[bold green]Answer:[/] {results[i].Answer.EscapeMarkup()}");
+        if (results[i].Visual is { } visual)
             AnsiConsole.WriteLine(visual);
     }
 
