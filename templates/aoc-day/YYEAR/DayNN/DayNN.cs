@@ -3,17 +3,13 @@ using AdventOfCode.Solutions.Core;
 namespace AdventOfCode.Solutions.YYEAR.DayNN;
 
 [Year(YEARNUM), Day(DAYNUM)]
-public class DayNN : ISolution
+public class DayNN : Solution
 {
-    public SolveResult SolvePart1(string input, IProgress<string>? progress = null)
+    public override IEnumerable<SolveResult> Solve(string input, IProgress<string>? progress = null)
     {
         progress?.Report("Parsing input...");
-        throw new NotImplementedException();
-    }
 
-    public SolveResult SolvePart2(string input, IProgress<string>? progress = null)
-    {
-        progress?.Report("Parsing input...");
-        throw new NotImplementedException();
+        yield return new SolveResult(""); // Part 1
+        yield return new SolveResult(""); // Part 2
     }
 }
