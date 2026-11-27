@@ -1,4 +1,5 @@
 using AdventOfCode.Solutions.Core;
+using Spectre.Console;
 
 if (args.Length == 0 || args[0] is "-h" or "--help")
 {
@@ -15,7 +16,7 @@ static int Run(string[] args)
 {
     if (args.Length < 2 || !int.TryParse(args[0], out int year) || !int.TryParse(args[1], out int day))
     {
-        Console.Error.WriteLine("Usage: aoc <year> <day> [input-file]");
+        AnsiConsole.MarkupLine("[red]Usage: aoc <year> <day> [input-file][/]");
         return 1;
     }
 
@@ -24,7 +25,7 @@ static int Run(string[] args)
 
     if (!File.Exists(inputPath))
     {
-        Console.Error.WriteLine($"Input file not found: {inputPath}");
+        AnsiConsole.MarkupLine($"[red]Input file not found: {inputPath}[/]");
         return 1;
     }
 
@@ -33,24 +34,25 @@ static int Run(string[] args)
 
     if (solution is null)
     {
-        Console.Error.WriteLine($"No solution found for {year} day {day}.");
+        AnsiConsole.MarkupLine($"[red]No solution found for {year} day {day}.[/]");
         return 1;
     }
 
-    var progress = new Progress<string>(msg => Console.WriteLine($"  {msg}"));
+    var progress = new Progress<string>(msg =>
+        AnsiConsole.MarkupLine($"  [dim]{msg.EscapeMarkup()}[/]"));
 
-    Console.WriteLine($"=== {year} Day {day} — Part 1 ===");
+    AnsiConsole.Write(new Rule($"[yellow]{year} Day {day}[/] — [cyan]Part 1[/]").LeftJustified());
     var part1 = solution.SolvePart1(input, progress);
-    Console.WriteLine($"Answer: {part1.Answer}");
+    AnsiConsole.MarkupLine($"[bold green]Answer:[/] {part1.Answer.EscapeMarkup()}");
     if (part1.Visual is not null)
-        Console.WriteLine(part1.Visual);
+        AnsiConsole.WriteLine(part1.Visual);
 
-    Console.WriteLine();
-    Console.WriteLine($"=== {year} Day {day} — Part 2 ===");
+    AnsiConsole.WriteLine();
+    AnsiConsole.Write(new Rule($"[yellow]{year} Day {day}[/] — [cyan]Part 2[/]").LeftJustified());
     var part2 = solution.SolvePart2(input, progress);
-    Console.WriteLine($"Answer: {part2.Answer}");
+    AnsiConsole.MarkupLine($"[bold green]Answer:[/] {part2.Answer.EscapeMarkup()}");
     if (part2.Visual is not null)
-        Console.WriteLine(part2.Visual);
+        AnsiConsole.WriteLine(part2.Visual);
 
     return 0;
 }
@@ -59,7 +61,7 @@ static int Scaffold(string[] args)
 {
     if (args.Length < 2 || !int.TryParse(args[0], out int year) || !int.TryParse(args[1], out int day))
     {
-        Console.Error.WriteLine("Usage: aoc scaffold <year> <day>");
+        AnsiConsole.MarkupLine("[red]Usage: aoc scaffold <year> <day>[/]");
         return 1;
     }
 
@@ -68,7 +70,7 @@ static int Scaffold(string[] args)
 
     if (Directory.Exists(dir))
     {
-        Console.Error.WriteLine($"Already exists: {dir}");
+        AnsiConsole.MarkupLine($"[red]Already exists: {dir}[/]");
         return 1;
     }
 
@@ -97,7 +99,7 @@ static int Scaffold(string[] args)
 
     File.WriteAllText(Path.Combine(dir, "test.txt"), string.Empty);
 
-    Console.WriteLine($"Created: {classFile}");
+    AnsiConsole.MarkupLine($"[green]Created:[/] {classFile.EscapeMarkup()}");
     return 0;
 }
 
@@ -117,8 +119,11 @@ static string FindSolutionsRoot()
 
 static void PrintUsage()
 {
-    Console.WriteLine("aoc <year> <day> [input-file]   Run a solution");
-    Console.WriteLine("aoc scaffold <year> <day>        Create solution stub");
-    Console.WriteLine();
-    Console.WriteLine("Default input path: inputs/<year>/<day:D2>.txt");
+    var table = new Table().NoBorder().HideHeaders();
+    table.AddColumn("");
+    table.AddColumn("");
+    table.AddRow("[cyan]aoc <year> <day> [input-file][/]", "Run a solution");
+    table.AddRow("[cyan]aoc scaffold <year> <day>[/]",     "Create solution stub");
+    table.AddRow("[dim]Default input:[/]",                 "[dim]inputs/<year>/<day:D2>.txt[/]");
+    AnsiConsole.Write(table);
 }

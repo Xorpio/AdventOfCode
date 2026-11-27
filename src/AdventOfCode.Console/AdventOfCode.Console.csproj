@@ -10,4 +10,8 @@
   <ItemGroup>
     <ProjectReference Include="..\AdventOfCode.Solutions\AdventOfCode.Solutions.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Spectre.Console" Version="0.55.2" />
+  </ItemGroup>
 </Project>

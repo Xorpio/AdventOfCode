@@ -7,6 +7,9 @@
     }
   },
   "runArgs": ["--name", "aoc2-dev"],
+  "containerEnv": {
+    "DOTNET_WATCH_COLOR_OUTPUT_DISABLED": "true"
+  },
   "postCreateCommand": "dotnet restore && dotnet new install ./templates/aoc-day --force && dotnet new install ./templates/aoc-test --force",
   "customizations": {
     "vscode": {
