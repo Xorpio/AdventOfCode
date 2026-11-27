@@ -12,6 +12,10 @@
                       ReferenceOutputAssembly="false" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Dumpify" Version="0.8.0" />
+    </ItemGroup>
+
   <!-- Embed solution source files for the website source viewer -->
   <ItemGroup>
     <EmbeddedResource Include="Y*\Day*\*.cs"

@@ -34,6 +34,6 @@ public class Day01 : ISolution
             }
         }
 
-        return new SolveResult("Never entered basement");
+        return new SolveResult("Never entered basement..");
     }
 }
