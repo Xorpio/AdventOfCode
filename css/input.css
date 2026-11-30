@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply bg-aoc-bg text-aoc-text font-mono;
+  }
+
+  a {
+    @apply text-aoc-green hover:text-aoc-gold transition-colors;
+  }
+
+  h1 { @apply text-aoc-gold text-2xl font-bold; }
+  h2 { @apply text-aoc-gold text-xl font-bold; }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 border border-aoc-dim text-aoc-text hover:border-aoc-gold hover:text-aoc-gold
+           transition-colors cursor-pointer bg-transparent font-mono text-sm;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 border border-aoc-green text-aoc-green hover:bg-aoc-green hover:text-aoc-bg
+           transition-colors cursor-pointer bg-transparent font-mono text-sm;
+  }
+
+  .card {
+    @apply border border-aoc-dim p-4 hover:border-aoc-gold transition-colors;
+  }
+
+  .terminal-output {
+    @apply bg-aoc-bg2 border border-aoc-dim p-4 text-sm whitespace-pre-wrap overflow-auto;
+    max-height: 400px;
+  }
+
+  .star-gold  { @apply text-aoc-gold; }
+  .star-silver { @apply text-aoc-silver; }
+}
