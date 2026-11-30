@@ -54,6 +54,7 @@ jobs:
         run: |
           REPO_NAME="${{ github.event.repository.name }}"
           sed -i "s|<base href=\"/\" />|<base href=\"/${REPO_NAME}/\" />|g" publish/wwwroot/index.html
+          cp publish/wwwroot/index.html publish/wwwroot/404.html
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
