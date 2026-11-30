@@ -25,7 +25,8 @@ public class Day01 : Solution
 
         progress?.Report($"Final floor: {floor}");
 
-        yield return new SolveResult(floor.ToString(), Part: 1);
         yield return new SolveResult(basementPosition == -1 ? "Never entered basement.." : basementPosition.ToString(), Part: 2);
+        yield return new SolveResult(floor.ToString(), Part: 1);
+        yield return new SolveResult("Jaja part 3", Part: 3);
     }
 }

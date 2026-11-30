@@ -6,7 +6,7 @@
       "version": "20"
     }
   },
-  "runArgs": ["--name", "aoc2-dev"],
+  "runArgs": ["--name", "aoc-dev"],
   "containerEnv": {
     "DOTNET_WATCH_COLOR_OUTPUT_DISABLED": "true"
   },
