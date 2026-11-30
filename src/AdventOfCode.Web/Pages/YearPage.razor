@@ -1,7 +1,7 @@
 @page "/{Year:int}"
 
 <div class="mb-4">
-    <a href="/">&#x2190; All years</a>
+    <a href="">&#x2190; All years</a>
 </div>
 
 <h1 class="mb-6">@Year</h1>
@@ -13,7 +13,7 @@
         bool solved = SolutionRegistry.DaysForYear(Year).Contains(day);
         @if (solved)
         {
-            <a href="/@Year/@day"
+            <a href="@Year/@day"
                class="card text-center py-3 no-underline group">
                 <div class="star-gold">&#x2605;</div>
                 <div class="text-xs mt-1">@day</div>
