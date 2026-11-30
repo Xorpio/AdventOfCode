@@ -1,4 +1,5 @@
 using AdventOfCode.Solutions.Core;
+using Dumpify;
 
 namespace AdventOfCode.Solutions.Y2018.Day01;
 
@@ -9,7 +10,40 @@ public class Day01 : Solution
     {
         progress?.Report("Parsing input...");
 
-        yield return new SolveResult(""); // Part 1
-        yield return new SolveResult(""); // Part 2
+        var freqs = new HashSet<decimal>
+        {
+            0
+        };
+
+        var terms = input.Split(Environment.NewLine);
+        decimal freq = 0;
+        bool solvedOne = false;
+        while(true)
+        {
+            for (int i = 0; i < terms.Length; i++)
+            {
+                string? t = terms[i];
+                if (t[0] == '+')
+                    freq += Int32.Parse(t[1..]);
+                else
+                    freq -= Int32.Parse(t[1..]);
+
+                if (freqs.Contains(freq))
+                {
+                    yield return new SolveResult(freq.ToString(), null, 2); // Part 2
+                    yield break;
+                }
+                else
+                {
+                    freqs.Add(freq);
+                }
+            }
+            if(!solvedOne)
+            {
+                solvedOne = true;
+            yield return new SolveResult(freq.ToString(), null, 1); // Part 1
+            }
+        }
+
     }
 }
