@@ -8,7 +8,7 @@
     @foreach (int year in SolutionRegistry.Years)
     {
         int dayCount = SolutionRegistry.DaysForYear(year).Count();
-        <a href="/year/@year" class="card block text-center no-underline group">
+        <a href="/@year" class="card block text-center no-underline group">
             <div class="text-aoc-gold text-xl font-bold group-hover:text-aoc-gold">@year</div>
             <div class="text-aoc-dim text-xs mt-1">@dayCount day@(dayCount == 1 ? "" : "s") solved</div>
         </a>

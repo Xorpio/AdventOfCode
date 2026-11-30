@@ -1,9 +1,9 @@
-@page "/year/{Year:int}/day/{Day:int}"
+@page "/{Year:int}/{Day:int}"
 @inject LocalStorageService Storage
 @inject IConfiguration Config
 
 <div class="mb-4">
-    <a href="/year/@Year">&#x2190; @Year</a>
+    <a href="/@Year">&#x2190; @Year</a>
 </div>
 
 <h1 class="mb-2">Day @Day, @Year</h1>
