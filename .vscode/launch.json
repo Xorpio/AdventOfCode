@@ -17,6 +17,16 @@
             "args": ["${input:year}", "${input:day}"],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
+        },
+        {
+            "name": "Launch Console - test input",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-console",
+            "program": "${workspaceFolder}/src/AdventOfCode.Console/bin/Debug/net11.0/aoc",
+            "args": ["${input:year}", "${input:day}", "${workspaceFolder}/src/AdventOfCode.Solutions/Y${input:year}/Day${input:day}/test.txt"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
         }
     ],
     "inputs": [
