@@ -7,10 +7,10 @@
 <h1 class="mb-6">@Year</h1>
 
 <div class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-9 gap-2">
-    @for (int d = 1; d <= 25; d++)
+    @for (int d = 1; d <= _maxDay; d++)
     {
         int day = d;
-        bool solved = SolutionRegistry.DaysForYear(Year).Contains(day);
+        bool solved = _days.Contains(day);
         @if (solved)
         {
             <a href="@Year/@day"
@@ -31,4 +31,13 @@
 
 @code {
     [Parameter] public int Year { get; set; }
+
+    private IReadOnlySet<int> _days = new HashSet<int>();
+    private int _maxDay;
+
+    protected override void OnParametersSet()
+    {
+        _days = SolutionRegistry.DaysForYear(Year).ToHashSet();
+        _maxDay = _days.Count > 0 ? _days.Max() : 0;
+    }
 }

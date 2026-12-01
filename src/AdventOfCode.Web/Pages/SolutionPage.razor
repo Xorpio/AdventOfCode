@@ -8,6 +8,8 @@
 
 <h1 class="mb-2">Day @Day, @Year</h1>
 <p class="text-aoc-dim text-sm mb-6">
+    <a href="@PuzzleUrl" target="_blank" rel="noopener">Puzzle on adventofcode.com &#x2197;</a>
+    &nbsp;&middot;&nbsp;
     <a href="@GitHubUrl" target="_blank" rel="noopener">View source on GitHub &#x2197;</a>
 </p>
 
@@ -139,6 +141,9 @@ else
     private int   _inputLength  = 0;
     private SolveResult? _result1, _result2;
     private List<string> _trace1 = [], _trace2 = [];
+
+    private string PuzzleUrl =>
+        $"https://adventofcode.com/{Year}/day/{Day}";
 
     private string GitHubUrl =>
         $"{Config["GitHub:RepoUrl"]}/blob/main/src/AdventOfCode.Solutions/Y{Year}/Day{Day:D2}/Day{Day:D2}.cs";
