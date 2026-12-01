@@ -12,7 +12,7 @@ public class Day01 : Solution
 
         decimal count = 0;
         decimal part2 = 0;
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             char[] digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
             // var first = line.FirstOrDefault(l => digits.Contains(l));

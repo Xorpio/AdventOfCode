@@ -10,10 +10,10 @@ public class Day01 : Solution
     {
         progress?.Report("Parsing input...");
 
-        var dict = new Dictionary<string,int>();
-        foreach(var line in input.Split(Environment.NewLine))
+        var dict = new Dictionary<string, int>();
+        foreach (var line in input.Split(Environment.NewLine))
         {
-            if(string.IsNullOrEmpty(line))
+            if (string.IsNullOrEmpty(line))
                 continue;
             if (!dict.ContainsKey(line))
             {

@@ -125,7 +125,7 @@ static void PrintUsage()
     table.AddColumn("");
     table.AddColumn("");
     table.AddRow("[cyan]aoc <year> <day> [input-file][/]", "Run a solution");
-    table.AddRow("[cyan]aoc scaffold <year> <day>[/]",     "Create solution stub");
-    table.AddRow("[dim]Default input:[/]",                 "[dim]inputs/<year>/<day:D2>.txt[/]");
+    table.AddRow("[cyan]aoc scaffold <year> <day>[/]", "Create solution stub");
+    table.AddRow("[dim]Default input:[/]", "[dim]inputs/<year>/<day:D2>.txt[/]");
     AnsiConsole.Write(table);
 }

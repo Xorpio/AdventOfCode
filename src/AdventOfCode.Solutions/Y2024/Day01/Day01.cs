@@ -14,7 +14,7 @@ public class Day01 : Solution
         var list1 = new List<int>();
         var list2 = new List<int>();
 
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             var words = line.Split();
 
@@ -29,7 +29,7 @@ public class Day01 : Solution
             .Sum();
 
         decimal count = 0;
-        foreach(var f in list1)
+        foreach (var f in list1)
         {
             count += f * list2.Count(i => i == f);
         }

@@ -18,7 +18,7 @@ public class Day01 : Solution
         var terms = input.Split(Environment.NewLine);
         decimal freq = 0;
         bool solvedOne = false;
-        while(true)
+        while (true)
         {
             for (int i = 0; i < terms.Length; i++)
             {
@@ -38,10 +38,10 @@ public class Day01 : Solution
                     freqs.Add(freq);
                 }
             }
-            if(!solvedOne)
+            if (!solvedOne)
             {
                 solvedOne = true;
-            yield return new SolveResult(freq.ToString(), null, 1); // Part 1
+                yield return new SolveResult(freq.ToString(), null, 1); // Part 1
             }
         }
 

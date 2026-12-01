@@ -15,7 +15,7 @@ public class Day01 : Solution
         int part1 = 0;
         int part2 = 0;
         int pos = 50;
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             var dir = line[0];
             var val = int.Parse(line[1..]);

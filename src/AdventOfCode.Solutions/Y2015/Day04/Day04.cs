@@ -24,7 +24,7 @@ public class Day04 : Solution
 
             if (hash[..5] == "00000")
                 yield return new SolveResult(count.ToString(), null, 1); // Part 1
-        } while(hash[..6] != "000000");
+        } while (hash[..6] != "000000");
 
         yield return new SolveResult(count.ToString(), null, 2); // Part 2
     }

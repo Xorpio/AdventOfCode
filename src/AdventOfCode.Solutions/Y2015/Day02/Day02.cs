@@ -12,13 +12,13 @@ public class Day02 : Solution
 
         decimal part1 = 0;
         decimal part2 = 0;
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             var d = line.Split('x').Select(decimal.Parse).ToArray();
             d = d.Order().ToArray();
             decimal[] sides = [d[0] * d[1], d[1] * d[2], d[2] * d[0]];
 
-            part1 += (2 * sides[0]) + (2 *sides[1]) + (2 * sides[2]) + sides.Min();
+            part1 += (2 * sides[0]) + (2 * sides[1]) + (2 * sides[2]) + sides.Min();
 
             part2 += (d.Take(2).Sum() * 2) + d.Aggregate((decimal)1, (x, y) => x * y);
         }

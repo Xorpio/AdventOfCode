@@ -13,9 +13,9 @@ public class Day03 : ISolution
         var visits = new List<string>();
         visits.Add($"{col},{row}");
 
-        foreach(var d in input)
+        foreach (var d in input)
         {
-            switch(d)
+            switch (d)
             {
                 case '^':
                     row--;
@@ -50,11 +50,11 @@ public class Day03 : ISolution
         visits.Add($"{scol},{srow}");
 
         var turn = false;
-        foreach(var d in input)
+        foreach (var d in input)
         {
             if (turn)
             {
-                switch(d)
+                switch (d)
                 {
                     case '^':
                         srow--;
@@ -72,7 +72,7 @@ public class Day03 : ISolution
             }
             else
             {
-                switch(d)
+                switch (d)
                 {
                     case '^':
                         rrow--;

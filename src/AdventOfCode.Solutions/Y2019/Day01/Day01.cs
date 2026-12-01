@@ -12,17 +12,17 @@ public class Day01 : Solution
 
         decimal count = 0;
         decimal count2 = 0;
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             var num = decimal.Parse(line);
-            count += Math.Floor(num / 3) -2;
+            count += Math.Floor(num / 3) - 2;
 
             do
             {
-                num = Math.Floor(num / 3) -2;
+                num = Math.Floor(num / 3) - 2;
                 if (num > 0)
                     count2 += num;
-            }while(num > 0);
+            } while (num > 0);
         }
 
         yield return new SolveResult(count.ToString()); // Part 1

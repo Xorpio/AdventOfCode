@@ -11,7 +11,7 @@ public class Day01 : Solution
 
         decimal count = 0;
         var counts = new List<decimal>();
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             if (string.IsNullOrEmpty(line))
             {

@@ -15,15 +15,15 @@ public class Day01 : ISolution
         int row = 0;
         int col = 0;
         var dir = 0; //0 == north, 1 east, 2 south, 3 = west
-        foreach(var word in input.Split(", "))
+        foreach (var word in input.Split(", "))
         {
             if (word[0] == 'R')
-                dir = (dir + 1) %4;
+                dir = (dir + 1) % 4;
             else
-                dir = (dir + 3) %4;
+                dir = (dir + 3) % 4;
 
             var move = Int32.Parse(word[1..]);
-            switch(dir)
+            switch (dir)
             {
                 case 0:
                     row = row - move;
@@ -51,18 +51,18 @@ public class Day01 : ISolution
         var dir = 0; //0 == north, 1 east, 2 south, 3 = west
         var seen = new HashSet<string>();
         seen.Add($"{row},{col}");
-        foreach(var word in input.Split(", "))
+        foreach (var word in input.Split(", "))
         {
             if (word[0] == 'R')
-                dir = (dir + 1) %4;
+                dir = (dir + 1) % 4;
             else
-                dir = (dir + 3) %4;
+                dir = (dir + 3) % 4;
 
             var move = Int32.Parse(word[1..]);
             while (move > 0)
             {
 
-                switch(dir)
+                switch (dir)
                 {
                     case 0:
                         row = row - 1;
@@ -81,7 +81,7 @@ public class Day01 : ISolution
                 if (seen.Contains($"{row},{col}"))
                 {
                     var dist = Math.Abs(col) + Math.Abs(row);
-                    return new SolveResult(dist.ToString()); 
+                    return new SolveResult(dist.ToString());
                 }
                 seen.Add($"{row},{col}");
 

@@ -14,7 +14,7 @@ public class Day05 : Solution
 
         var part1 = 0;
         var part2 = 0;
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             var vowels = Regex.Count(line, "[aeiou]");
             var doubles = Regex.Count(line, "(.)\\1");

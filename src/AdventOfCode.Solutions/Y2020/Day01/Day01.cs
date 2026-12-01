@@ -13,7 +13,7 @@ public class Day01 : Solution
             .Select(int.Parse)
             .ToArray();
         for (int i = 0; i < lines.Length; i++)
-        for (int ii = i + 1; ii < lines.Length; ii++)
+            for (int ii = i + 1; ii < lines.Length; ii++)
             {
                 if (lines[i] + lines[ii] == 2020)
                     yield return new SolveResult((lines[i] * lines[ii]).ToString(), null, 1); // Part 1
