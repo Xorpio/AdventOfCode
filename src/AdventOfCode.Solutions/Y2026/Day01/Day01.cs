@@ -26,7 +26,7 @@ public class Day01 : Solution
         var ans1 = dict.OrderByDescending(kv => kv.Value)
         .Take(3)
         .Select(kv => int.Parse(kv.Key)).ToArray();
-        var ans2 = dict.OrderByDescending(kv => kv.Value)
+        var ans2 = dict.OrderBy(kv => kv.Value)
         .Take(3)
         .Select(kv => int.Parse(kv.Key)).ToArray();
         yield return new SolveResult((ans1[0] * ans1[1] * ans1[2]).ToString()); // Part 1

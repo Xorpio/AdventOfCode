@@ -29,7 +29,7 @@ static int Run(string[] args)
         return 1;
     }
 
-    string input = File.ReadAllText(inputPath);
+    string input = File.ReadAllText(inputPath).TrimEnd();
     var solution = SolutionRegistry.Get(year, day);
 
     if (solution is null)

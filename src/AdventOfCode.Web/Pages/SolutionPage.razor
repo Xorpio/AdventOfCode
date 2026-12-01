@@ -174,7 +174,7 @@ else
             if (stream is not null)
             {
                 using var reader = new System.IO.StreamReader(stream);
-                _input = await reader.ReadToEndAsync();
+                _input = (await reader.ReadToEndAsync()).TrimEnd();
                 _inputPreview = _input;
                 _inputLength = _input.Length;
             }
@@ -194,7 +194,7 @@ else
     {
         using var stream = e.File.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024);
         using var reader = new System.IO.StreamReader(stream);
-        _input = await reader.ReadToEndAsync();
+        _input = (await reader.ReadToEndAsync()).TrimEnd();
         SetInput(_input);
         await Storage.SetAsync($"input:{Year}:{Day}", _input);
     }
