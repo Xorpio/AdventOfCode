@@ -16,7 +16,7 @@ public class Day08 : Solution
         decimal mem = 0;
         decimal enc = 0;
 
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             string s = line;
             var l = s.Length;

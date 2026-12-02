@@ -31,9 +31,9 @@ public class Day02 : Solution
         input.Dump();
         var current = 'r';
         var count = 0;
-        foreach(var c in input)
+        foreach (var c in input)
         {
-            if(_mem.ContainsKey($"{current}{c}"))
+            if (_mem.ContainsKey($"{current}{c}"))
             {
                 count += _mem[$"{current}{c}"];
                 current = c;
