@@ -1,13 +1,7 @@
 {
   "name": "AdventOfCode",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "args": {
-      "USER_UID": "1000",
-      "USER_GID": "1000"
-    }
-  },
-  "remoteUser": "vscode",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
       "version": "20"

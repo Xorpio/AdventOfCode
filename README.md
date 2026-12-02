@@ -20,7 +20,12 @@ AdventOfCode.sln
 
 ## Development environment
 
-The project ships with a dev container. Open in VS Code and choose **Reopen in Container** — .NET 11, Node 20, and the `aoc-day` template are pre-installed.
+The project ships with a dev container. Open in VS Code and choose **Reopen in Container** — .NET 11, Node 20, and the `aoc-day` template are pre-installed. The container runs as the `ubuntu` user (UID 1000) so files created inside are owned by your host user.
+
+**Exec into the running container** — always specify the user to get the correct environment (templates, dotnet tools):
+```bash
+docker exec -it -u ubuntu aoc-dev bash
+```
 
 **On NixOS / with Podman** (rootless), point VS Code at Podman's socket:
 ```json
