@@ -219,7 +219,7 @@ else
         await Task.Yield();
 
         var progress = new Progress<string>(msg => { _trace1.Add(msg); StateHasChanged(); });
-        _result1 = _solution.SolvePart1(_input, progress);
+        _result1 = SolveTimer.Measure(() => _solution.SolvePart1(_input, progress), progress);
         await Storage.SetAsync($"answer:{Year}:{Day}:1", _result1.Answer);
 
         _running = false;
@@ -233,7 +233,7 @@ else
         await Task.Yield();
 
         var progress = new Progress<string>(msg => { _trace2.Add(msg); StateHasChanged(); });
-        _result2 = _solution.SolvePart2(_input, progress);
+        _result2 = SolveTimer.Measure(() => _solution.SolvePart2(_input, progress), progress);
         await Storage.SetAsync($"answer:{Year}:{Day}:2", _result2.Answer);
 
         _running = false;

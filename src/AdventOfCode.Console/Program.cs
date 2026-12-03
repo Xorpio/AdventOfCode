@@ -38,13 +38,13 @@ static int Run(string[] args)
         return 1;
     }
 
-    var progress = new Progress<string>(msg =>
+    var progress = new ConsoleProgress(msg =>
         AnsiConsole.MarkupLine($"  [dim]{msg.EscapeMarkup()}[/]"));
 
-    var results = solution.Solve(input, progress)
+    var results = SolveTimer.Measure(() => solution.Solve(input, progress)
         .Select((r, i) => r with { Part = r.Part ?? (i + 1) })
         .OrderBy(r => r.Part)
-        .ToArray();
+        .ToArray(), progress);
 
     for (int i = 0; i < results.Length; i++)
     {
@@ -128,4 +128,9 @@ static void PrintUsage()
     table.AddRow("[cyan]aoc scaffold <year> <day>[/]", "Create solution stub");
     table.AddRow("[dim]Default input:[/]", "[dim]inputs/<year>/<day:D2>.txt[/]");
     AnsiConsole.Write(table);
+}
+
+sealed class ConsoleProgress(Action<string> callback) : IProgress<string>
+{
+    public void Report(string value) => callback(value);
 }
