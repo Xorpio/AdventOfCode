@@ -23,13 +23,13 @@ public class Day03 : Solution
         decimal squaresPart2 = 0;
         for (int r1 = 0; r1 < grid.Length; r1++)
         {
-            for(int c1 = 0; c1 < grid[r1].Length; c1++)
+            for (int c1 = 0; c1 < grid[r1].Length; c1++)
             {
                 if (grid[r1][c1])
                 {
                     for (int r2 = r1; r2 < grid.Length; r2++)
                     {
-                        for(int c2 = c1 + 1; c2 < grid[r2].Length; c2++)
+                        for (int c2 = c1 + 1; c2 < grid[r2].Length; c2++)
                         {
                             if (r1 == r2 && c1 == c2)
                                 continue;

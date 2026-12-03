@@ -7,13 +7,13 @@ namespace AdventOfCode.Solutions.Y2015.Day09;
 [Year(2015), Day(9)]
 public class Day09 : Solution
 {
-    private static Dictionary<string,int> map = new();
+    private static Dictionary<string, int> map = new();
     public override IEnumerable<SolveResult> Solve(string input, IProgress<string>? progress = null)
     {
         progress?.Report("Parsing input...");
 
         var citHashMap = new HashSet<string>();
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             var parts = line.Split(" = ");
             var cs = parts[0].Split();
@@ -39,7 +39,7 @@ public class Day09 : Solution
 
         _mem.Clear();
         progress?.Report("Solving part 2");
-        var ans2  = SolveMax(cities, [], 0);
+        var ans2 = SolveMax(cities, [], 0);
 
         yield return new SolveResult(ans2.ToString());
     }
@@ -48,13 +48,13 @@ public class Day09 : Solution
 
     private int SolveMin(string[] cities, int[] used, int score)
     {
-        if(_mem.ContainsKey(used))
+        if (_mem.ContainsKey(used))
             return _mem[used];
 
         var scores = new List<int>();
-        for(int i = 0; i < cities.Length; i++)
+        for (int i = 0; i < cities.Length; i++)
         {
-           if (used.Contains(i))
+            if (used.Contains(i))
                 continue;
 
             var newUsed = used.Append(i).ToArray();
@@ -72,13 +72,13 @@ public class Day09 : Solution
 
     private int SolveMax(string[] cities, int[] used, int score)
     {
-        if(_mem.ContainsKey(used))
+        if (_mem.ContainsKey(used))
             return _mem[used];
 
         var scores = new List<int>();
-        for(int i = 0; i < cities.Length; i++)
+        for (int i = 0; i < cities.Length; i++)
         {
-           if (used.Contains(i))
+            if (used.Contains(i))
                 continue;
 
             var newUsed = used.Append(i).ToArray();
