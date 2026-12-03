@@ -16,32 +16,53 @@ public class Day03 : Solution
 
         var grid = lines.Select(s => s.Select(c => c == '#').ToArray()).ToArray();
 
-        decimal squares = 0;
-        for (int row = 0; row < grid.Length; row++)
+        var maxrow = grid.Length;
+        var maxcol = grid[0].Length;
+
+        decimal squaresPart1 = 0;
+        decimal squaresPart2 = 0;
+        for (int r1 = 0; r1 < grid.Length; r1++)
         {
-            for(int col = 0; col < grid[row].Length; col++)
+            for(int c1 = 0; c1 < grid[r1].Length; c1++)
             {
-                if (grid[row][col])
+                if (grid[r1][c1])
                 {
-                    int r = row + 1;
-                    int c = col + 1;
-                    while(r < grid.Length && c < grid[r].Length)
+                    for (int r2 = r1; r2 < grid.Length; r2++)
                     {
-                        if (grid[r][c])
+                        for(int c2 = c1 + 1; c2 < grid[r2].Length; c2++)
                         {
-                            if(grid[row][c] && grid[r][col])
+                            if (r1 == r2 && c1 == c2)
+                                continue;
+
+                            if (grid[r2][c2])
                             {
-                                squares++.Dump();
-                                $"{row},{col} - {row},{r}".Dump();
-                                $"{r},{col} - {r},{r}".Dump();
+                                var rdiff = r2 - r1;
+                                var cdiff = c2 - c1;
+
+                                //third
+                                var r3 = r2 + cdiff;
+                                var c3 = c2 - rdiff;
+                                if (r3 >= maxrow || c3 >= maxcol || r3 < 0 || c3 < 0)
+                                    continue;
+
+                                var r4 = r1 + cdiff;
+                                var c4 = c1 - rdiff;
+                                if (r4 >= maxrow || c4 >= maxcol || r4 < 0 || c4 < 0)
+                                    continue;
+
+                                if (grid[r3][c3] && grid[r4][c4])
+                                {
+                                    if (r1 == r2)
+                                        squaresPart1++;
+                                    squaresPart2++;
+                                }
                             }
                         }
-                        r++;
-                        c++;
                     }
                 }
             }
         }
-        yield return new SolveResult(squares.ToString()); // Part 1
+        yield return new SolveResult(squaresPart1.ToString()); // Part 1
+        yield return new SolveResult(squaresPart2.ToString()); // Part 1
     }
 }
