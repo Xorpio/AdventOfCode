@@ -13,7 +13,7 @@ public class Day04 : Solution
         progress?.Report("Parsing input...");
 
         decimal count = 0;
-        foreach(var line in input.Split(Environment.NewLine))
+        foreach (var line in input.Split(Environment.NewLine))
         {
             count += findMin(line);
         }
@@ -24,40 +24,40 @@ public class Day04 : Solution
         yield return new SolveResult(findMin(longLine).ToString());
     }
 
-    private int findMin (string line)
+    private int findMin(string line)
     {
-            var chars = line.Where(c => c!= '?').ToArray().Distinct();
+        var chars = line.Where(c => c != '?').ToArray().Distinct();
 
-            if (chars.Count() < 2)
+        if (chars.Count() < 2)
+        {
+            return 1;
+        }
+
+        var min = chars.Count();
+        bool found;
+        do
+        {
+            found = true;
+            var mask = "".PadRight(min, '?').ToCharArray();
+
+            for (int i = 0; i < line.Length; i++)
             {
-                return 1;
+                char c = line[i];
+                var cmask = mask[i % min];
+
+                if (mask[i % min] == '?')
+                    mask[i % min] = line[i];
+
+                if (line[i] != '?' && mask[i % min] != line[i])
+                {
+                    found = false;
+                }
             }
 
-            var min = chars.Count();
-            bool found;
-            do
-            {
-                found = true;
-                var mask = "".PadRight(min, '?').ToCharArray();
+            if (!found)
+                min++;
+        } while (!found);
 
-                for (int i = 0; i < line.Length; i++)
-                {
-                    char c = line[i];
-                    var cmask = mask[i % min];
-                    
-                    if (mask[i % min] == '?')
-                        mask[i % min] = line[i];
-
-                    if (line[i] != '?' && mask[i % min] != line[i])
-                    {
-                        found = false;
-                    }
-                }
-
-                if (!found)
-                    min++;
-            } while (!found);
-
-            return min;
+        return min;
     }
 }
