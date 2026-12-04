@@ -15,18 +15,23 @@ public class Day04 : Solution
         decimal count = 0;
         foreach(var line in input.Split(Environment.NewLine))
         {
+            count += findMin(line);
+        }
+
+        var longLine = input.Replace(Environment.NewLine, "");
+
+        yield return new SolveResult(count.ToString()); // Part 1
+        yield return new SolveResult(findMin(longLine).ToString());
+    }
+
+    private int findMin (string line)
+    {
             var chars = line.Where(c => c!= '?').ToArray().Distinct();
 
             if (chars.Count() < 2)
             {
-                count+= 1;
-                continue;
+                return 1;
             }
-
-            // o??v???y
-            // 123132123 X 1 errors
-            // 123412341234 x 
-            // 1234512345 V
 
             var min = chars.Count();
             bool found;
@@ -53,9 +58,6 @@ public class Day04 : Solution
                     min++;
             } while (!found);
 
-            count += min;
-        }
-
-        yield return new SolveResult(count.ToString()); // Part 1
+            return min;
     }
 }
