@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Linq.Expressions;
+using System.Net.Cache;
 using System.Numerics;
 using AdventOfCode.Solutions.Core;
 using Dumpify;
@@ -41,6 +42,31 @@ public class Day05 : Solution
         }
 
         yield return new SolveResult(seen.Sum().ToString()); // Part 1
+        
+        progress?.Report("Starting part 2..");
+
+        seen = [0];
+        Queue<decimal> q = new();
+        q.Enqueue(0);
+
+        while(q.Any())
+        {
+            var next = q.Dequeue();
+            foreach(var btn in buttons)
+            {
+                val1 = btnPress(btn, next);
+                if (val1 > 9999)
+                    continue;
+
+                if (!seen.Contains(val1))
+                {
+                    seen.Add(val1);
+                    q.Enqueue(val1);
+                }
+            }
+        }
+
+        yield return new SolveResult(seen.Sum().ToString()); // Part 2
     }
 
     private decimal btnPress(string btn, decimal curVal)
