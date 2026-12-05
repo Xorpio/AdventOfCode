@@ -42,17 +42,17 @@ public class Day05 : Solution
         }
 
         yield return new SolveResult(seen.Sum().ToString()); // Part 1
-        
+
         progress?.Report("Starting part 2..");
 
         seen = [0];
         Queue<decimal> q = new();
         q.Enqueue(0);
 
-        while(q.Any())
+        while (q.Any())
         {
             var next = q.Dequeue();
-            foreach(var btn in buttons)
+            foreach (var btn in buttons)
             {
                 val1 = btnPress(btn, next);
                 if (val1 > 9999)
