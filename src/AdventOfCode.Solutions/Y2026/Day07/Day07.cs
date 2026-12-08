@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using AdventOfCode.Solutions.Core;
 using Dumpify;
 
@@ -13,7 +14,7 @@ public class Day07 : Solution
     {
         progress?.Report("Parsing input...");
 
-        foreach(var line in input.Split("\n"))
+        foreach(var line in input.Lines())
         {
             var split = line.Split();
             _instructions[split[0]] = split[1..];
@@ -27,6 +28,38 @@ public class Day07 : Solution
         var maxRow = _solved.Values.Max(v => v.row).Dump("minmax");
         var minCol = _solved.Values.Min(v => v.col).Dump("minmax");
         var maxCol = _solved.Values.Max(v => v.col).Dump("minmax");
+
+        var rules = new Dictionary<string, HashSet<string>>();
+
+        var q = new Stack<string>();
+        var seen = new HashSet<string>();
+        q.Append("X");
+        seen.Add("X");
+
+        while (q.Any())
+        {
+            var next = q.Pop();
+
+            var lns = new List<(string, string[])>();
+            // rules[next] = [];
+            foreach(var l in input.Lines())
+            {
+                var words = Regex.Matches(l, "[A-Z]+")
+                    .SelectMany(m => m.Captures.Select(c => c.Value)).ToArray();
+
+                if (words.Contains(next))
+                {
+                    lns.Add((l,words));
+                }
+
+                foreach(var wds in lns)
+                {
+                    wds.Dump();
+                }
+            }
+        }
+
+        rules.Dump();
     }
 
     private (decimal row, decimal col) Find(string key)
@@ -100,14 +133,8 @@ public class Day07 : Solution
                 (rowb, colb) = Find(b);
             }
 
-            // (rowa, cola, rowb, colb).Dump();
-
-            //121 123
-            decimal[] ar = [rowa,rowb];
-            decimal[] ac = [cola,colb];
-
-            var row = ar.Min() + (Math.Abs(rowb - rowa) / 2);
-            var col = ac.Min() + (Math.Abs(colb - cola) / 2);
+            var row = (rowa + rowb) / 2;
+            var col = (cola + colb) / 2;
 
             // $"""
             // {key} => {string.Join(' ', _instructions[key])}
