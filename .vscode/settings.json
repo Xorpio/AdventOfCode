@@ -3,6 +3,7 @@
     "*": false,
     "plaintext": false,
     "markdown": false,
-    "scm-input": false
+    "scm-input": false,
+    "csharp": false
   }
 }

@@ -1,5 +1,6 @@
 using System.Data;
 using System.Diagnostics;
+using System.Net;
 using AdventOfCode.Solutions.Core;
 using Dumpify;
 
@@ -113,5 +114,13 @@ public class Day09 : Solution
         }
 
         yield return new SolveResult(cost.ToString()); 
+
+
+        Queue<(int r, int c, int pr, int pc)> qu = [];
+        if (grid[0][1] == '#' || grid[0][1] == '.')
+            throw new Exception("adjust code");
+
+        qu.Enqueue((0,0,0,1));
     }
+
 }
