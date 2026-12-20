@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.*" />
+    <PackageReference Include="Microsoft.Extensions.Validation" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
@@ -15,8 +16,6 @@
 
   <Target Name="BuildTailwind" BeforeTargets="Build" Condition="'$(CI)' == '' Or '$(CI)' == 'true'">
     <Exec Command="npm ci" WorkingDirectory="$(MSBuildProjectDirectory)" ContinueOnError="true" />
-    <Exec Command="npx tailwindcss -i ./wwwroot/css/input.css -o ./wwwroot/css/app.css"
-          WorkingDirectory="$(MSBuildProjectDirectory)"
-          ContinueOnError="true" />
+    <Exec Command="npx tailwindcss -i ./wwwroot/css/input.css -o ./wwwroot/css/app.css" WorkingDirectory="$(MSBuildProjectDirectory)" ContinueOnError="true" />
   </Target>
 </Project>
