@@ -1,6 +1,5 @@
 using System.Data;
 using System.Diagnostics;
-using System.Net;
 using AdventOfCode.Solutions.Core;
 using Dumpify;
 
@@ -15,7 +14,7 @@ public class Day09 : Solution
 
         var grid = input.Lines().Select(l => l.ToCharArray()).ToArray();
 
-        var q = new Queue<(int row, int col)>();
+        var qPart1 = new Queue<(int row, int col)>();
 
         for (int row = 0; row < grid.Length; row++)
         {
@@ -23,13 +22,13 @@ public class Day09 : Solution
             {
                 char cell = grid[row][col];
                 if (cell == '.')
-                    q.Enqueue((row, col));
+                    qPart1.Enqueue((row, col));
             }
         }
 
-        while(q.Any())
+        while(qPart1.Any())
         {
-            (int r, int c) = q.Dequeue();
+            (int r, int c) = qPart1.Dequeue();
 
             List<char> choices = ['F', '7', 'L', 'J', '|', '-'];
 
@@ -79,17 +78,17 @@ public class Day09 : Solution
 
             if (grid[r][c] != '.')
             {
-                if (up is '.' && !q.Contains((r - 1, c)))
-                    q.Enqueue((r - 1, c));
+                if (up is '.' && !qPart1.Contains((r - 1, c)))
+                    qPart1.Enqueue((r - 1, c));
 
-                if (left is '.' && !q.Contains((r, c - 1)))
-                    q.Enqueue((r, c -1));
+                if (left is '.' && !qPart1.Contains((r, c - 1)))
+                    qPart1.Enqueue((r, c -1));
 
-                if (down is '.' && !q.Contains((r + 1,c)))
-                    q.Enqueue((r + 1, c));
+                if (down is '.' && !qPart1.Contains((r + 1,c)))
+                    qPart1.Enqueue((r + 1, c));
 
-                if (right is '.' && !q.Contains((r, c + 1)))
-                    q.Enqueue((r, c + 1));
+                if (right is '.' && !qPart1.Contains((r, c + 1)))
+                    qPart1.Enqueue((r, c + 1));
             }
         }
 
@@ -115,12 +114,132 @@ public class Day09 : Solution
 
         yield return new SolveResult(cost.ToString()); 
 
+        // char dir = '#';
 
-        Queue<(int r, int c, int pr, int pc)> qu = [];
-        if (grid[0][1] == '#' || grid[0][1] == '.')
-            throw new Exception("adjust code");
+        // var qPart2 = new Queue<(int r, int c, int pr, int pc)>();
+        // qPart2.Enqueue((1,0,0,0));
 
-        qu.Enqueue((0,0,0,1));
+        // var bigQ = new Queue<string[]>();
+        // var _g = grid.Select(l => new string(l)).ToArray();
+        // bigQ.Enqueue(_g);
+
+        // //while grids
+        // var solved = false;
+        // var seen = new HashSet<string[]>
+        // {
+        //     _g
+        // };
+
+        // while (bigQ.Any())
+        // {
+        List<(int r, int c, char[] o)> optionsList = [];
+        var g = grid;
+
+        for (int r = 0; r < g.Length; r++)
+        {
+            for (int c = 0; c < g[r].Length; c++)
+            {
+                if (c != '.')
+                    continue;
+                
+                char up = (r == 0) ? '#' : g[r - 1][c];
+                char left = (c == 0) ? '#' : g[r][c - 1];
+                char down = (r == g.Length - 1) ? '#' : g[r + 1][c];
+                char right = (c == g[c].Length - 1) ? '#' : g[r][c + 1];
+
+                var options = new List<char>();
+                // |
+                if (up is '.' or '|' or '7' or 'F' &&
+                    left is '.' or '|' or '#' or '7' or 'J' &&
+                    down is '.' or '|' or 'J' or 'L' &&
+                    right is '.' or '|' or '#' or 'F' or 'L')
+                    options.Add('|');
+                
+                // - 
+                if (up is '.' or '#' or 'J' or 'L' or '-' &&
+                    left is '.' or '-' or 'L' or 'F' &&
+                    down is '.' or '#' or 'F' or '7' &&
+                    right is '.' or '-' or '7' or 'J')
+                    options.Add('-');
+
+                // // - 
+                // if (up is &&
+                //     left is &&
+                //     down is &&
+                //     right is )
+                //     options.Add('-');
+
+                // foreach(var option in options)
+                // {
+                //     string[] newGrid = g.ToArray();
+                //     var line = newGrid[r].ToCharArray();
+                //     line[c] = option;
+                //     newGrid[r] = new string(line);
+
+                //     if (!seen.Contains(newGrid))
+                //     {
+                //         seen.Add(newGrid);
+                //         bigQ.Enqueue(newGrid);
+                //     }
+                // }
+                optionsList.Add((r,c,options.ToArray()));
+            }
+        }
+
+        optionsList.Dump();
+
+        //     // while (qPart2.Any())
+        //     // {
+        //     //     (int r, int c, int pr, int pc) = qPart2.Dequeue();
+
+        //     //     if (g[r][c] is '.')
+        //     //     {
+        //     //         throw new Exception($"{r}, {c}, {pr}, {pc}");
+        //     //     }
+        //     //     else
+        //     //     {
+        //     //         //keep walking
+        //     //         if (r < pr)
+        //     //             dir = '^';
+        //     //         if (c > pc)
+        //     //             dir = '>';
+        //     //         if (r > pr)
+        //     //             dir = 'v';
+        //     //         if (c < pc)
+        //     //             dir = '<';
+
+        //     //         pr = r;
+        //     //         pc = c;
+
+        //     //         (r, c) = (g[r][c], dir) switch
+        //     //         {
+        //     //             ('|', '^') => (r - 1, c),
+        //     //             ('|', _) => (r + 1, c),
+
+        //     //             ('-', '>') => (r, c + 1),
+        //     //             ('-', _) => (r, c - 1),
+
+        //     //             ('F', '^') => (r, c + 1),
+        //     //             ('F', _) => (r + 1, c),
+
+        //     //             ('7', '>') => (r + 1, c),
+        //     //             ('7', _) => (r, c -1),
+
+        //     //             ('L', 'v') => (r, c + 1),
+        //     //             ('L', _) => (r - 1, c),
+                        
+        //     //             ('J', '>') => (r - 1, c),
+        //     //             ('J', _) => (r, c - 1),
+
+        //     //             _ => throw new Exception("Not implemented")
+        //     //         };
+
+        //     //         qPart2.Enqueue((r, c, pr, pc));
+        //     //         // qPart2.Enqueue(())
+        //     //     }
+        //     // }
+
+        //     bigQ.Count();
+        // }
     }
-
 }
