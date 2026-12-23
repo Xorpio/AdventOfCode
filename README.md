@@ -79,13 +79,18 @@ inputs/2024/01.txt
 dotnet run --project src/AdventOfCode.Console -- 2024 1
 
 # Run with an explicit input file
-dotnet run --project src/AdventOfCode.Console -- 2024 1 path/to/input.txt
+dotnet run --project src/AdventOfCode.Console/AdventOfCode.Console.csproj -- 2026 11 src/AdventOfCode.Solutions/Y2026/Day11/test.txt
 ```
 
 ## Running tests
 
 ```bash
 dotnet test
+```
+
+Watch a single day's tests (re-runs on every save):
+```bash
+dotnet watch test --project tests/AdventOfCode.Tests -- --filter "FullyQualifiedName~Y2026.Day11"
 ```
 
 Tests live in `tests/AdventOfCode.Tests/Y<year>/Day<day>Tests.cs`. See `Y2015/Day01Tests.cs` for the reference example showing how to test both parts and verify `IProgress<string>` trace output.

@@ -9,13 +9,9 @@ namespace AdventOfCode.Solutions.Y2026.Day11;
 [Year(2026), Day(11)]
 public class Day11 : Solution
 {
-    public override IEnumerable<SolveResult> Solve(string input, IProgress<string>? progress = null)
+    public decimal solvePart1(decimal acc, string[] lines)
     {
-        progress?.Report("Parsing input...");
-
-        decimal acc = 2026;
-
-        foreach(var line in input.Lines())
+        foreach(var line in lines)
         {
             var words = line.Split();
 
@@ -27,14 +23,22 @@ public class Day11 : Solution
             acc = Step(line, words, nums, acc);
         }
 
-        yield return new SolveResult(acc.ToString()); // Part 1
+        return acc;
+    }
+    public override IEnumerable<SolveResult> Solve(string input, IProgress<string>? progress = null)
+    {
+        progress?.Report("Parsing input...");
+
+        yield return new SolveResult(solvePart1(2026, input.Lines().ToArray()).ToString());
 
         progress?.Report("Start solving part 2");
 
         List<(decimal from, decimal to)> ranges = [(2026,2026)];
 
-        foreach(var line in input.Lines().Reverse())
+        var inputLines = input.Lines().Reverse().ToArray();
+        for (int i1 = 0; i1 < inputLines.Length; i1++)
         {
+            string line = inputLines[i1];
             var words = line.Split();
 
             var nums = Regex.Matches(line, @"-?\d+")
@@ -61,43 +65,8 @@ public class Day11 : Solution
             }
         }
 
-        yield return new SolveResult("jaj");
+        yield return new SolveResult(ranges.Aggregate(0M, (acc, x) => acc + (x.to - x.from) + 1).ToString());
 
-        #region old part2
-        // List<decimal> options = [2026];
-        // foreach(var line in input.Lines().Reverse())
-        // {
-        //     var words = line.Split();
-
-        //     var nums = Regex.Matches(line, @"-?\d+")
-        //         .SelectMany(m => m.Captures.Select(c => c.Value))
-        //         .Select(decimal.Parse)
-        //         .ToArray();
-
-        //     List<decimal> newOptions = [];
-        //     Dictionary<(string, decimal), decimal[]> mem = [];
-        //     foreach(var option in options)
-        //     {
-        //         if (mem.ContainsKey((line, option)))
-        //         {
-        //             newOptions.AddRange(mem[(line,options)]);
-        //         }
-        //         var opts = (mem.ContainsKey((line, option))) ?
-        //             mem[(line,option)] :
-        //             FindOptions(option, line, words, nums);
-        //         // Debug.Assert(opts.All(o => option == Step(line, o)), $"{line} | {option} | {string.Join(",", opts)}");
-        //         // Debug.Assert(opts.Count() < 3, $"{line} | {option} | {string.Join(",", opts)}");
-        //         newOptions.AddRange(opts);
-        //     }
-
-        //     line.Dump();
-        //     options = newOptions.Distinct().ToList();
-        //     options.Count().Dump();
-        // }
-
-        // yield return new SolveResult(options.Count().ToString());
-
-        #endregion
     }
 
     public List<(decimal from, decimal to)> OptimizeRanges(List<(decimal from, decimal to)> ranges)
@@ -108,7 +77,7 @@ public class Day11 : Solution
             var index = 0;
             do
             {
-                if (ranges[index].to >= ranges[index + 1].from)
+                if (ranges[index].to + 1 >= ranges[index + 1].from)
                 {
                     var to = (ranges[index].to >= ranges[index + 1].to) ?
                         ranges[index].to : 
@@ -127,28 +96,52 @@ public class Day11 : Solution
 
     public IEnumerable<(decimal from, decimal to)> CalcNewRanges((decimal from, decimal to) range, string[] words, decimal[] nums)
     {
-        range.Dump();
-        words.Dump();
-        nums.Dump();
-
-        // LET OP! RANGES WORDEN OMGEDRAAID. from <> to
         var newRange = AdjustRange(range, words, nums);
-        yield return newRange;
 
-        // if (option == Step(string.Join(' ', words), words, nums, newRange.from))
-            // yield return ans;
-            
-        // if (option == Step(line, words, nums, option))
-        //     yield return option;
-        // throw new NotImplementedException();
+        //return range die niet voldoet aan de if
+        //return newrange die wel vodloet aan de if
+        if (words[7] is "<")
+        {
+            if (range.from >= nums[1])
+                yield return range;
+            else if (range.to >= nums[1])
+                yield return (nums[1],range.to);
+
+            if (newRange.to < nums[1])
+                yield return newRange;
+            else if (newRange.from < nums[1])
+                yield return (newRange.from, nums[1] - 1);
+        }
+        else
+        {
+            if (range.to <= nums[1])
+               yield return range;
+            else if (range.from <= nums[1])
+                yield return (range.from, nums[1]);
+
+            if (newRange.from > nums[1])
+                yield return newRange;
+            else if (newRange.to > nums[1])
+                yield return (nums[1] + 1, newRange.to);
+        }
     }
 
-    public (decimal from, decimal to) AdjustRange((decimal from, decimal to) range, string[] words, decimal[] nums) => (words[2], words[3]) switch
+    public (decimal from, decimal to) AdjustRange((decimal from, decimal to) range, string[] words, decimal[] nums)
     {
-        ("acc", "-") => (range.from + nums[0], range.to + nums[0]),
-        (_, "+") => (range.from - nums[0], range.to - nums[0]),
-        (_, "-") => (nums[0] - range.from, nums[0] - range.to),
-    };
+        (decimal from, decimal to) ans =  (words[2], words[3]) switch
+        {
+            ("acc", "-") => (range.from + nums[0], range.to + nums[0]),
+            (_, "+") => (range.from - nums[0], range.to - nums[0]),
+            (_, "-") => (nums[0] - range.to, nums[0] - range.from),
+        };
+
+        if (ans.from > ans.to)
+        {
+            return (ans.to, ans.from);
+        }
+
+        return ans;
+    }
 
     private Dictionary<(string, decimal), decimal> _mem = [];
     public decimal Step(string line, string[] words, decimal[] nums, decimal acc)
@@ -158,8 +151,6 @@ public class Day11 : Solution
 
         if (words.Length > 5)
         {
-            // Debug.Assert(nums.Length == 2, "assume 2 numbers max");
-            // Debug.Assert(words[6] == "acc");
 
             if (words[7] is "<")
             {
@@ -205,8 +196,6 @@ public class Day11 : Solution
             (_, "-") => nums[0] - option,
             _ => throw new Exception("Expected word 3 to be - or +")
         };
-
-        // ans.Dump();
 
         if (option == Step(line, words, nums, ans))
             yield return ans;
